@@ -57,27 +57,13 @@ impl SmtcHandle {
 }
 
 fn smtc_thread(app: AppHandle, rx: Receiver<SmtcCmd>, hwnd: Option<isize>) {
-    #[cfg(target_os = "windows")]
+    // souvlaki's PlatformConfig has the same fields on every platform;
+    // `hwnd` is simply unused internally on macOS/Linux.
     let config = PlatformConfig {
         dbus_name: "com.kawaii.player",
         display_name: "Kawaii Player",
         hwnd: hwnd.map(|h| h as *mut std::ffi::c_void),
     };
-
-    #[cfg(target_os = "macos")]
-    let config = PlatformConfig {
-        app_name: "Kawaii Player",
-    };
-
-    #[cfg(target_os = "linux")]
-    let config = PlatformConfig {
-        dbus_name: "com.kawaii.player",
-        display_name: "Kawaii Player",
-    };
-
-    // Suppress unused warning on non-Windows
-    #[cfg(not(any(target_os = "windows", target_os = "macos", target_os = "linux")))]
-    let _ = hwnd;
 
     let mut controls = match MediaControls::new(config) {
         Ok(c) => c,
