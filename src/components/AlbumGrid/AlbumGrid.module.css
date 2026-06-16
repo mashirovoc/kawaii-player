@@ -1,0 +1,199 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 24px 24px 20px;
+  flex-shrink: 0;
+}
+
+.title {
+  font-family: var(--font-kawaii);
+  font-size: 26px;
+  font-weight: 400;
+  background: linear-gradient(135deg, var(--pink-light), var(--pink-primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.count {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.grid {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 20px 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 20px;
+  align-content: start;
+}
+
+.grid::-webkit-scrollbar {
+  width: 4px;
+}
+
+.grid::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.grid::-webkit-scrollbar-thumb {
+  background: var(--border-bright);
+  border-radius: 2px;
+}
+
+.card {
+  cursor: pointer;
+  border-radius: var(--radius-md);
+  overflow: visible;
+}
+
+.cardPlaying .artworkWrap {
+  box-shadow: 0 0 24px var(--pink-glow), 0 0 48px rgba(233, 30, 140, 0.15);
+}
+
+.artworkWrap {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow var(--transition-base);
+}
+
+.artwork {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.skeleton {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--bg-card) 0%,
+    var(--bg-elevated) 40%,
+    var(--bg-card) 80%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+.artworkFallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--bg-elevated), var(--bg-card));
+}
+
+.fallbackInitial {
+  font-family: var(--font-kawaii);
+  font-size: 52px;
+  font-weight: 400;
+  color: var(--border-bright);
+  line-height: 1;
+  -webkit-text-fill-color: transparent;
+  background: linear-gradient(135deg, var(--pink-primary), var(--pink-pale));
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: 0.5;
+}
+
+.playingBadge {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: var(--pink-primary);
+  border-radius: 6px;
+  padding: 4px 6px;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 24px;
+}
+
+.playingBar {
+  display: block;
+  width: 3px;
+  height: 12px;
+  background: white;
+  border-radius: 2px;
+  transform-origin: bottom;
+}
+
+.playOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 7, 16, 0.55);
+  font-size: 36px;
+  color: white;
+  cursor: pointer;
+}
+
+.info {
+  padding: 10px 4px 4px;
+}
+
+.albumName {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+}
+
+.albumNamePlaying {
+  color: var(--pink-light) !important;
+}
+
+.albumArtist {
+  font-size: 12px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.trackCount {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Empty state */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 16px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.emptyChara {
+  width: 220px;
+  height: auto;
+  filter: drop-shadow(0 0 24px var(--pink-glow-soft));
+}

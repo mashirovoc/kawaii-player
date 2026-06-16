@@ -1,0 +1,29 @@
+.wrap {
+  position: fixed;
+  right: 20px;
+  bottom: calc(var(--player-height) + 16px);
+  z-index: 50;
+  pointer-events: none;
+  filter: drop-shadow(0 0 16px rgba(233,30,140,0.35));
+}
+
+.canvas {
+  width: 160px;
+  height: 160px;
+  display: block;
+}
+
+/* Embedded variant — centered on artwork, wave bars visible only below the artwork */
+.wrapEmbed {
+  position: absolute;
+  inset: -30%;
+  pointer-events: none;
+  z-index: 0;
+  filter: drop-shadow(0 0 24px rgba(233,30,140,0.6));
+}
+
+.canvasEmbed {
+  width: 100%;
+  height: 100%;
+  display: block;
+}

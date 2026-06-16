@@ -1,0 +1,189 @@
+/* Controls overlay — position:fixed to sit on top of PersistentVideo */
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  /* must stay interactive even when the overlay is hidden, otherwise
+     mousemove never reaches this element and controls can't reappear */
+  pointer-events: auto;
+  cursor: none;
+}
+
+.root:hover {
+  cursor: default;
+}
+
+/* ── Controls overlay ── */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.65) 0%,
+    transparent 22%,
+    transparent 70%,
+    rgba(0, 0, 0, 0.75) 100%
+  );
+  pointer-events: auto;
+}
+
+/* Center click zone */
+.centerArea {
+  flex: 1;
+  cursor: pointer;
+}
+
+/* ── Top bar ── */
+.topBar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px 0;
+}
+
+.titleArea {
+  min-width: 0;
+}
+
+.titleText {
+  font-family: var(--font-kawaii);
+  font-size: 16px;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.8);
+}
+
+.artistText {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.8);
+}
+
+/* ── Bottom bar ── */
+.bottomBar {
+  padding: 0 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Seek bar */
+.seekRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.timeLabel {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.85);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+  min-width: 36px;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+}
+
+.timeLabel:last-child {
+  text-align: right;
+}
+
+.seekTrack {
+  flex: 1;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 2px;
+  cursor: pointer;
+  position: relative;
+  overflow: visible;
+  transition: height 0.15s;
+}
+
+.seekTrack:hover {
+  height: 6px;
+}
+
+.seekFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--pink-dark), var(--pink-primary), var(--pink-light));
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.seekThumb {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--pink-light);
+  box-shadow: 0 0 8px var(--pink-primary);
+  pointer-events: none;
+  transition: transform 0.15s;
+}
+
+.seekTrack:hover .seekThumb {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Button row */
+.btnRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btnSpacer {
+  flex: 1;
+}
+
+.iconBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  font-size: 22px;
+  color: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+}
+
+.iconBtn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.iconBtnActive {
+  color: var(--pink-light) !important;
+  filter: drop-shadow(0 0 6px var(--pink-primary));
+}
+
+.playBtn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pink-dark), var(--pink-primary));
+  color: #fff;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 0 24px var(--pink-glow), 0 4px 12px rgba(0,0,0,0.5);
+  margin: 0 8px;
+  flex-shrink: 0;
+}

@@ -1,0 +1,293 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 16px 24px 24px;
+  position: relative;
+  overflow: visible;
+}
+
+.backBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  font-size: 20px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color var(--transition-fast), background var(--transition-fast);
+  flex-shrink: 0;
+  margin-bottom: 12px;
+}
+
+.backBtn:hover {
+  color: var(--pink-light);
+  background: var(--bg-elevated);
+}
+
+/* ── Two-column layout ── */
+.layout {
+  display: flex;
+  gap: 40px;
+  flex: 1;
+  min-height: 0;
+  align-items: center;
+  justify-content: center;
+  max-width: 1080px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+/* ── Left: artwork ── */
+.artworkPane {
+  flex: 0 0 auto;
+  width: clamp(200px, 38%, 420px);
+  aspect-ratio: 1;
+  position: relative;
+  overflow: visible; /* allow wave to extend below */
+}
+
+.cover {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--border-bright);
+  position: relative;
+  z-index: 1; /* above wave ring */
+}
+
+.coverImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.coverFallback {
+  width: 100%;
+  height: 100%;
+  background: var(--bg-elevated);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.coverChipi {
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+  object-position: center 20%;
+  opacity: 0.85;
+}
+
+.coverGlow {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+  box-shadow: inset 0 0 0 2px var(--pink-primary), 0 0 60px var(--pink-glow);
+  pointer-events: none;
+  animation: glowPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* ── Right: info + controls ── */
+.infoPane {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.trackTitle {
+  font-family: var(--font-kawaii);
+  font-size: clamp(18px, 3vw, 28px);
+  font-weight: 400;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.trackArtist {
+  font-size: 15px;
+  color: var(--text-secondary);
+  margin: 4px 0 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trackAlbum {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 2px 0 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Action buttons */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.actionBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  font-size: 18px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color var(--transition-fast), background var(--transition-fast);
+}
+
+.actionBtn:hover {
+  color: var(--text-primary);
+  background: var(--bg-elevated);
+}
+
+.likeBtn {
+  color: var(--text-secondary);
+}
+
+.likeBtnActive {
+  color: var(--pink-primary) !important;
+  filter: drop-shadow(0 0 6px var(--pink-primary));
+}
+
+/* Seek bar */
+.seekWrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.timeLabel {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+  min-width: 32px;
+}
+
+.timeLabel:last-child {
+  text-align: right;
+}
+
+.seekTrack {
+  flex: 1;
+  height: 4px;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  position: relative;
+  overflow: visible;
+}
+
+.seekTrack:hover .seekThumb {
+  transform: translate(-50%, -50%) scale(1.5);
+}
+
+.seekFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--pink-dark), var(--pink-primary), var(--pink-light));
+  border-radius: var(--radius-full);
+}
+
+.seekThumb {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--pink-light);
+  box-shadow: 0 0 8px var(--pink-primary);
+  cursor: grab;
+  transition: transform 0.15s;
+  pointer-events: none;
+}
+
+/* Playback controls */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.ctrlBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.ctrlBtn:hover:not(:disabled) {
+  color: var(--text-primary);
+}
+
+.ctrlBtn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.ctrlBtn_sm {
+  font-size: 18px;
+  width: 36px;
+  height: 36px;
+}
+
+.ctrlBtn_md {
+  font-size: 24px;
+  width: 44px;
+  height: 44px;
+}
+
+.ctrlBtnActive {
+  color: var(--pink-primary) !important;
+  filter: drop-shadow(0 0 6px var(--pink-primary));
+}
+
+.playBtn {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pink-dark), var(--pink-primary));
+  color: white;
+  font-size: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 0 24px var(--pink-glow), 0 4px 16px rgba(0, 0, 0, 0.4);
+  margin: 0 6px;
+  flex-shrink: 0;
+}
+
+/* External file note */
+.externalNote {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+}

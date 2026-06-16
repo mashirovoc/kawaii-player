@@ -1,0 +1,39 @@
+.container {
+  position: fixed;
+  bottom: calc(var(--player-height) + 16px);
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 999;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px 10px 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-bright);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card), var(--shadow-pink);
+  min-width: 200px;
+  max-width: 320px;
+  pointer-events: auto;
+}
+
+.charaIcon {
+  width: 40px;
+  height: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 6px rgba(233, 30, 140, 0.5));
+}
+
+.msg {
+  font-family: var(--font-kawaii);
+  font-size: 14px;
+  color: var(--text-primary);
+  line-height: 1.4;
+}

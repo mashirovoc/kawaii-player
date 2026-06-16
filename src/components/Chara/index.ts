@@ -1,0 +1,1 @@
+export { Chara } from "./Chara";

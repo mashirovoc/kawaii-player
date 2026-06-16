@@ -1,0 +1,15 @@
+.wave {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+
+.bar {
+  display: block;
+  width: 3px;
+  height: 14px;
+  background: var(--pink-primary);
+  border-radius: 2px;
+  transform-origin: bottom;
+}

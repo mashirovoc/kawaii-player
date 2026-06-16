@@ -1,0 +1,87 @@
+.wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+/* サイドバー下部に常駐 */
+.sidebar {
+  padding: 8px 4px 0;
+  width: 100%;
+}
+
+.sidebar .img {
+  width: 100%;
+  max-width: 180px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 16px rgba(233, 30, 140, 0.5));
+  animation: float 5s ease-in-out infinite;
+}
+
+/* sleep は横向きなので widthを大きめに */
+.sidebar .img_sleep {
+  max-width: 200px;
+  animation: none;
+}
+
+.sidebar .img_music {
+  animation: float 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px rgba(233, 30, 140, 0.7));
+}
+
+/* スリープオーバーレイ時 */
+.overlay {
+  width: 100%;
+  align-items: center;
+}
+
+.overlay .img {
+  width: 80%;
+  max-width: 280px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 32px rgba(233, 30, 140, 0.5));
+}
+
+.particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.note {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  font-size: 18px;
+  color: var(--pink-light);
+  filter: drop-shadow(0 0 4px var(--pink-primary));
+  pointer-events: none;
+}
+
+.zzzWrap {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  pointer-events: none;
+}
+
+.zzz {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--pink-pale);
+  filter: drop-shadow(0 0 4px var(--pink-primary));
+  pointer-events: none;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}

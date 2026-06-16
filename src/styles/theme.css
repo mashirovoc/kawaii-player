@@ -1,0 +1,94 @@
+@font-face {
+  font-family: "KTEGAKI";
+  src: url("/fonts/KTEGAKI.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "LINESeedJP";
+  src: url("/fonts/LINESeedJP_TTF_Rg.ttf") format("truetype");
+  font-display: swap;
+}
+
+/* ── Dark Theme (default) ──────────────────────────────── */
+:root,
+[data-theme="dark"] {
+  --pink-primary: #e91e8c;
+  --pink-dark: #c2185b;
+  --pink-light: #ff69b4;
+  --pink-pale: #f8a8d0;
+  --pink-glow: rgba(233, 30, 140, 0.4);
+  --pink-glow-soft: rgba(233, 30, 140, 0.15);
+
+  --bg-base: #0f0710;
+  --bg-surface: #1a0d18;
+  --bg-card: #251220;
+  --bg-card-hover: #2f1628;
+  --bg-elevated: #3a1c32;
+  --bg-overlay: rgba(15, 7, 16, 0.85);
+
+  --text-primary: #f8e4f0;
+  --text-secondary: #c9a0bc;
+  --text-muted: #8a6080;
+  --text-accent: #ff69b4;
+
+  --border: rgba(200, 100, 160, 0.2);
+  --border-bright: rgba(233, 30, 140, 0.5);
+
+  --sidebar-width: 220px;
+  --player-height: 96px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  --shadow-pink: 0 0 20px rgba(233, 30, 140, 0.3);
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 40px rgba(233, 30, 140, 0.2), 0 0 80px rgba(233, 30, 140, 0.08);
+
+  --font-kawaii: "KTEGAKI", "LINESeedJP", cursive;
+  --font-body: "KTEGAKI", "LINESeedJP", "Hiragino Sans", sans-serif;
+
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-spring: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Input */
+  --input-bg: var(--bg-card);
+  --input-border: var(--border);
+}
+
+/* ── Light Theme (pastel pink) ─────────────────────────── */
+[data-theme="light"] {
+  --pink-primary: #d4318b;
+  --pink-dark: #b02070;
+  --pink-light: #e8609e;
+  --pink-pale: #f5c4de;
+  --pink-glow: rgba(212, 49, 139, 0.25);
+  --pink-glow-soft: rgba(212, 49, 139, 0.1);
+
+  --bg-base: #fef0f8;
+  --bg-surface: #fce4f4;
+  --bg-card: #fad5ed;
+  --bg-card-hover: #f5c4e4;
+  --bg-elevated: #f0b8dc;
+  --bg-overlay: rgba(254, 240, 248, 0.92);
+
+  --text-primary: #2a0a20;
+  --text-secondary: #5e2050;
+  --text-muted: #a06890;
+  --text-accent: #d4318b;
+
+  --border: rgba(180, 80, 140, 0.18);
+  --border-bright: rgba(212, 49, 139, 0.4);
+
+  --shadow-pink: 0 0 20px rgba(212, 49, 139, 0.18);
+  --shadow-card: 0 4px 24px rgba(160, 60, 120, 0.12);
+  --shadow-glow: 0 0 40px rgba(212, 49, 139, 0.1), 0 0 80px rgba(212, 49, 139, 0.05);
+
+  --input-bg: #fff;
+  --input-border: rgba(180, 80, 140, 0.3);
+}
