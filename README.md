@@ -1,7 +1,16 @@
-# Tauri + React + Typescript
+# kawaii-player
 
-This template should help get you started developing with Tauri, React and Typescript in Vite.
+Tauri と React で開発した音楽・動画プレイヤー。
 
-## Recommended IDE Setup
+**Tauri · Rust · React**
 
-- [VS Code](https://code.visualstudio.com/) + [Tauri](https://marketplace.visualstudio.com/items?itemName=tauri-apps.tauri-vscode) + [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)
+[公式サイト / Web](https://mashiro3.com/)
+
+後継プロジェクトは [kawaiiplayer2](https://github.com/mashirovoc/kawaiiplayer2) です。
+
+## 開発
+
+```sh
+bun install
+bun run tauri dev
+```
